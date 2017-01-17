@@ -5,10 +5,10 @@ Services are provided by the NetsBlox server and allow the client to easily inco
 
 Using services is pretty easy; simply select the "Services" tab from the project menu:
 
+![Services](./images/importServices.png)
 
 ## Messaging
 Remote messaging allows users to send messages between different instances of NetsBlox, enabling users to create distributed, online apps.
 
 ## Room
 The NetsBlox Room defines the local network for a given application. A room can contain a number of different *roles* which are distinct NetsBlox clients running in their own window or machine. For example, a TicTacToe game may consist of two roles, *X* and *Y*, which represent the two players in the game of TicTacToe.
-
