@@ -36,10 +36,16 @@ In both types of RPC's the procedures accept two arguments, usually called `req`
 ## Interface
 The return value of the main js file must have the following interface:
 - `getPath` - Function returning the path of the RPC to be used for the endpoint (mounted on `/rpc`)
-- `getActions` - Function returning an `Array<String>` of the supported actions/procedures provided by the given RPC collection.
 
 # Custom RPC Blocks
-After creating the server support for the given RPC, it is important to package the RPC calls up nicely so the students can use them more easily. This can be done by creating custom blocks (as normal in Snap!/NetsBlox) but using the raw `callRPC` block. The `callRPC` block is only available in dev mode. You can enter dev mode by holding *shift* and clicking on the Snap! logo in the top left of the NetsBlox IDE. Then, click on the last item in the dropdown and switch to the `Services` tab to get the `callRPC` block!
+After creating the server support for the given RPC, the RPC can be invoked using the `call` block under the "Services" tab. However, if you want to wrap them in custom block definitions, you can place these blocks in the `src/server/rpc/libs/` directory and add the entry to `src/server/rpc/libs/RPC` file. This entry will look like:
+
+```
+map-helpers.xml    Map utilities    staticmap
+```
+
+where `map-helpers.xml` is the name of the exported block library, `Map utilities` is the display name for the service and `staticmap` is the server side rpc on which the client library depends.
+
 
 # First Steps with an RPC
 ## Server support
@@ -54,13 +60,12 @@ Next, open `HelloRPC/HelloRPC.js` and add the following code:
 ```javascript
 var HelloRPC = {
     isStateless: true,
-    getPath: function() { return '/hellorpc'; },
-    getActions: function() { return ['hello']; }
+    getPath: function() { return '/hellorpc'; }
 };
 
 // Add the 'hello' procedure
-HelloRPC.hello = function(req, res) {
-    res.send('world');
+HelloRPC.hello = function() {
+    return 'world';
 };
 
 module.exports = HelloRPC;
@@ -74,7 +79,7 @@ NetsBlox:RPCManager:info Adding route for /hellorpc
 in some of the initial logs!
 
 ## Client support
-Open a browser and navigate to your NetsBlox server address (default is `http://localhost:8080`). Switch to dev mode as described in the *Custom RPC Blocks* section and create a `callRPC` block (under the `Services` tab).
+Open a browser and navigate to your NetsBlox server address (default is `http://localhost:8080`). Switch to the `Services` tab and create a `callRPC` block.
 
 Click on the first dropdown menu and you should see `hellorpc` as one of the options. Next, select the second menu and you should receive a list of all valid actions for the rpc, in our case just `hello`. After selecting these, click on the block and you should see a dialog responding with "world"!.
 
