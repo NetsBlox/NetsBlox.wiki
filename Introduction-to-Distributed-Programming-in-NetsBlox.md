@@ -7,6 +7,18 @@ Using services is pretty easy; simply select the "Services" tab from the project
 
 ![Services](./images/importServices.png)
 
+Then select the desired Service to import from the dropdown:
+
+![Select Map Service](./images/importMapService.png)
+
+Now, the map rpc blocks are available under the "Custom" tab:
+
+![Map Blocks under "custom" tab](./images/mapBlocks.png)
+
+Then you can use the provided blocks to leverage the NetsBlox service:
+
+![Setting stage background to map](./images/useMapBlock.png)
+
 ## Messaging
 Remote messaging allows users to send messages between different instances of NetsBlox, enabling users to create distributed, online apps.
 
