@@ -87,7 +87,7 @@ After selecting the role, the message can be sent! In the following example, the
 ![send TTT msg to everyone else](./images/sendTTTMsgComplete.png)
 
 ## Custom Message Types
-Although some message types are provided as parts of the services, there are many cases in which a user may want to define a custom message type. This can be done by first clicking on the "Make a message type" block in the block palette under the "Services" tab:
+A number of the Services include predefined message types to be used with the given service (such as the TicTacToe, Earthquakes and Battleship services). However, there are many cases in which a user may want to define a custom message type. This can be done by first clicking on the "Make a message type" block in the block palette under the "Services" tab:
 
 ![Services Tab](./images/makeMsgTypePalette.png)
 
