@@ -39,6 +39,27 @@ However, if a user is already occupying the given role, then the dialog also all
 
 ![Evict User Dialog](./images/evictUser.png)
 
+Roles can be renamed by clicking on the name of the role:
+
+![Rename Role](./images/renameRole.png)
+
 ## Messaging
-Remote messaging allows users to send messages between different instances of NetsBlox, enabling users to create distributed, online apps.
+Remote messaging allows users to send messages over the internet between different instances of NetsBlox, enabling users to create distributed, online apps. Unlike events, messages can contain a structured data payload. That is, they can be used to send information between NetsBlox scripts and users. The structure of messages is defined in a *message type*. A message type contains the name of the message as well as the names of the expected fields of the message. For example, a message type may specify a type of message called "TicTacToe" that contains "role", "row" and "column" fields.
+
+Message sending and receiving can be done using the following blocks:
+
+![Messaging Blocks](./images/messages.png)
+
+The top block (starting with `when I receive`) is used to receive messages from others and the bottom block (starting with `send msg`) can be used to send messages to other users.
+
+## Receiving Messages
+The message handling block contains a dropdown for setting the message type for which it listens:
+
+![Setting message type for message hat](./images/setMsgTypeHat.png)
+
+Selecting one of the message types will dynamically change the block and add variable blocks for each of the expected fields in the given message type:
+
+![Message hat for TicTacToe](./images/msgHat.png)
+
+Upon receiving a message, these variable blocks will be set to the values received in the given message.
 
