@@ -24,7 +24,20 @@ The NetsBlox Room defines the local network for a given application. A room can 
 
 ![TicTacToe Room](./images/room.png)
 
-The owner of the TicTacToe game can use the room tab to add new roles to the room (using the "plus" button), add/remove roles, rename roles and invite other users to occupy different roles in the given room by clicking on the desired role to edit.
+### Room Management
+The owner of the TicTacToe game can use the room tab to add new roles to the room (using the "plus" button), add/remove roles, rename roles and invite other users to occupy different roles in the given room. This is done by clicking on the given role in the room tab:
+
+![Edit Role](./images/editRoleDialog.png)
+
+From this dialog, there are a number of supported actions:
+- *cloning the role*: This will create a new role in the room which is a copy of the clicked role. This includes sprites, blocks, costumes, code blocks, etc.
+- *moving to the role*: This option allows the owner to move from the currently occupied role to the clicked role.
+- *inviting another user*: Inviting a user will allow the owner to invite other users to occupy the given role at the room. This allows the given user to run and edit the blocks running at the given role.
+- *deleting the role*: This will remove the role and all it's blocks from the given room and project.
+
+However, if a user is already occupying the given role, then the dialog also allows the owner to evict the user. This will remove the user from the owner's project:
+
+![Evict User Dialog](./images/evictUser.png)
 
 ## Messaging
 Remote messaging allows users to send messages between different instances of NetsBlox, enabling users to create distributed, online apps.
