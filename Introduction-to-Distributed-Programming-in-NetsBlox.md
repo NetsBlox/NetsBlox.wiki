@@ -35,6 +35,9 @@ From this dialog, there are a number of supported actions:
 - *inviting another user*: Inviting a user will allow the owner to invite other users to occupy the given role at the room. This allows the given user to run and edit the blocks running at the given role.
 - *deleting the role*: This will remove the role and all it's blocks from the given room and project.
 
+However, if a user is already occupying the given role, then the dialog also allows the owner to evict the user. This will remove the user from the owner's project:
+
+![Evict User Dialog](./images/evictUser.png)
 
 ## Messaging
 Remote messaging allows users to send messages between different instances of NetsBlox, enabling users to create distributed, online apps.
