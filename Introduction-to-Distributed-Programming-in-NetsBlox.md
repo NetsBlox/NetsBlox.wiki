@@ -57,9 +57,34 @@ The message handling block contains a dropdown for setting the message type for 
 
 ![Setting message type for message hat](./images/setMsgTypeHat.png)
 
-Selecting one of the message types will dynamically change the block and add variable blocks for each of the expected fields in the given message type:
+This dropdown contains the names of all defined message types in the given role. Selecting one of the message types will dynamically change the block and add variable blocks for each of the expected fields in the given message type:
 
 ![Message hat for TicTacToe](./images/msgHat.png)
 
-Upon receiving a message, these variable blocks will be set to the values received in the given message.
+Upon receiving a message, these variable blocks will be set to the values received in the given message. In the above example, this allows the user to retrieve the values sent for *role*, *row* and *column*.
+
+## Sending Messages
+Like the message handling block, the `send msg` block also contains a field for specifying the message type:
+
+![Setting the message type in send msg block](./images/setMsgTypeSend.png)
+
+After setting the message type, the send block will update to provide inputs for each of the expected inputs:
+
+![TicTacToe send message block](./images/sendTTTMsg.png)
+
+The empty input fields contain grey-ed out text displaying the field name for the corresponding input. These inputs can be filled just as any other block input slot:
+
+![TicTacToe send msg block with content](./images/sendTTTMsgContent.png)
+
+Finally, the block only needs to specify to whom we want to send the given message. This is specified using the last dropdown:
+
+![Set the target role](./images/setRoleSendMsg.png)
+
+This dropdown contains all the roles in the room as well as two extra fields: "others in room" and "everyone in room". Setting the field to "others in room" will result in the given role broadcasting the message to all other roles in the room whereas "everyone in room" will send the message to everyone in the room including the sender. Selecting any other entry will result in the message being sent only to the corresponding role.
+
+After selecting the role, the message can be sent! In the following example, the block will send a *TicTacToe* message with the *role* field set to the role name of the sender, the *row* field set to 3 and the *column* field set to 4. This message will be broadcasted to everyone else in the room (not including the sender).
+
+![send TTT msg to everyone else](./images/sendTTTMsgComplete.png)
+
+## Custom Message Types
 
