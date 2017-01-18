@@ -87,4 +87,16 @@ After selecting the role, the message can be sent! In the following example, the
 ![send TTT msg to everyone else](./images/sendTTTMsgComplete.png)
 
 ## Custom Message Types
+Although some message types are provided as parts of the services, there are many cases in which a user may want to define a custom message type. This can be done by first clicking on the "Make a message type" block in the block palette under the "Services" tab:
 
+![Services Tab](./images/makeMsgTypePalette.png)
+
+This will open the message type creation dialog. This dialog provides an interface for specifying the name and fields for the given message type:
+
+![Message Type Dialog](./images/makeMsgTypeDialog.png)
+
+After selecting "OK", the given message type will be created! An example of creating the *TicTacToe* message type used throughout this example is shown below:
+
+![TicTacToe Message Type Def](./images/makeTTTMsgType.png)
+
+In this example, the name has been set to "TicTacToe" and the fields input has been extended to have three slots (by clicking the right arrow). These fields have been named "role", "row" and "column".
