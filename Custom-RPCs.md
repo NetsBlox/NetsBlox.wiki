@@ -52,15 +52,15 @@ where `map-helpers.xml` is the name of the exported block library, `Map utilitie
 Creating the server support for a simple RPC can be done as follows (assuming \*nix shell starting at the project root):
 ```bash
 cd src/server/rpc/procedures
-mkdir HelloRPC
-touch HelloRPC/HelloRPC.js
+mkdir hello-rpc
+touch hello-rpc/hello-rpc.js
 ```
 
-Next, open `HelloRPC/HelloRPC.js` and add the following code:
+Next, open `hello-rpc/hello-rpc.js` and add the following code:
 ```javascript
 var HelloRPC = {
     isStateless: true,
-    getPath: function() { return '/hellorpc'; }
+    getPath: function() { return '/hello-rpc'; }
 };
 
 // Add the 'hello' procedure
@@ -70,10 +70,10 @@ HelloRPC.hello = function() {
 
 module.exports = HelloRPC;
 ```
-Next, start your NetsBlox server with `DEBUG=NetsBlox:* npm start` and you should see
+Next, start your NetsBlox server with `DEBUG=netsblox:* npm start` and you should see
 
 ```
-NetsBlox:RPCManager:info Adding route for /hellorpc
+netsblox:rpc-manager:info Adding route for /hello-rpc
 ```
 
 in some of the initial logs!
@@ -81,12 +81,12 @@ in some of the initial logs!
 ## Client support
 Open a browser and navigate to your NetsBlox server address (default is `http://localhost:8080`). Switch to the `Services` tab and create a `callRPC` block.
 
-Click on the first dropdown menu and you should see `hellorpc` as one of the options. Next, select the second menu and you should receive a list of all valid actions for the rpc, in our case just `hello`. After selecting these, click on the block and you should see a dialog responding with "world"!.
+Click on the first dropdown menu and you should see `hello-rpc` as one of the options. Next, select the second menu and you should receive a list of all valid actions for the rpc, in our case just `hello`. After selecting these, click on the block and you should see a dialog responding with "world"!.
 
 Congrats, you have made your first custom RPC in NetsBlox!
 
 ## Experimental Features
-One current issue with the NetsBlox server is that it is stateful. Ideally, it would be stateless as this would make it resilient to crashing and allow for easy horizontal scaling. To support this, I have been investigating providing RPC's with a `Storage` which is persisted in the database. A working example of this feature can be found in `KVStore`.
+One current issue with the NetsBlox server is that it is stateful. Ideally, it would be stateless as this would make it resilient to crashing and allow for easy horizontal scaling. To support this, I have been investigating providing RPC's with a `Storage` which is persisted in the database. A working example of this feature can be found in `kv-store`.
 
 As this feature is experimental, proceed with caution. Ideally, this feature will be transparently provided to stateful RPC's.
 
