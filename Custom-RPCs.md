@@ -31,8 +31,6 @@ However, it is important to recognize that **stateless** is only referring to st
 
 **Stateless** RPC's are simpler than **stateful** RPC's as they simply return an object which provides all the desired functionality (rather than creating a constructor to instantiate an RPC context for each room). However, to designate that they are stateless, they must have the attribute `isStateless` set to `true` in this object.
 
-In both types of RPC's the procedures accept two arguments, usually called `req` and `res`, which are the same as in [express](http://expressjs.com/) except with the additional attribute `netsbloxSocket` which can be used to send messages to the caller using his/her websocket connection. An example of this can be found in the `EarthQuakes` RPC.
-
 ## Interface
 The return value of the main js file must have the following interface:
 - `getPath` - Function returning the path of the RPC to be used for the endpoint (mounted on `/rpc`)
@@ -90,3 +88,10 @@ One current issue with the NetsBlox server is that it is stateful. Ideally, it w
 
 As this feature is experimental, proceed with caution. Ideally, this feature will be transparently provided to stateful RPC's.
 
+## Sending messages to sender
+Sockets can be accessed using `this.socket` in the rpc function. This allows the rpc to trigger messages to be sent to the given user (or the user's room, etc) by invoking the `send` method. Examples of this can be found in the [battleship](https://github.com/NetsBlox/NetsBlox/blob/master/src/server/rpc/procedures/battleship/battleship.js#L37-L63) and [trivia](https://github.com/NetsBlox/NetsBlox/blob/master/src/server/rpc/procedures/trivia/trivia.js#L27-L61) services. 
+
+It is also worth noting that the `this.socket` value corresponds to the last sender. That is, if the function is asynchronous, you will want to assign the `this.socket` value to another variable (conventionally named `socket`) at the beginning of the function then accessing it that way. Accessing `this.socket` in the callback of an async function could otherwise be resolved to another user's socket if the rpc has received another request before the current one resolves. This is done in the above example from the trivia service.
+
+## Argument Names
+In both types of RPC's the arguments defined for the function are used as the interface for the rpc (and the argument names are exposed as hint text to the end user). That being said, it is important that the argument names are meaningful for the end user. For example, if your function requires two inputs arguments, latitude and longitude, use `latitude` and `longitude` -> not `lat`, `lng`; it is important that the arguments are obvious to novice users.
