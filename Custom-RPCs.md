@@ -2,12 +2,12 @@
 An RPC is a remote procedure call. In NetsBlox, RPC's are essentially REST-ful endpoints that the user can call by sending GET requests to these given endpoints. NetsBlox groups these RPC's into collections of RPC's which may share a purpose or execution context. In this guide, I will use "RPC" to designate the specific RPC or the general RPC collection.
 
 At the time of this writing, there are a number of existing RPC examples:
-- Google Maps (`StaticMap`)
-- Earthquake data (`EarthQuakes`)
-- Air Quality data (`AirQuality`)
-- Key Value Store (`KVStore`)
-- Trivia (`Trivia`)
-- TicTacToe (`TicTacToe`)
+- Google Maps (`static-map`)
+- Earthquake data (`earthquakes`)
+- Air Quality data (`air-quality`)
+- Key Value Store (`kv-Store`)
+- Trivia (`trivia`)
+- Connect N (`connect-n`)
 - and more!
 
 # Server RPC Support
