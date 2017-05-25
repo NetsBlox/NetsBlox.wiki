@@ -1,6 +1,6 @@
 NetsBlox provides a few main abstractions to enable users to create distributed applications: *Remote Procedure Calls*, the *Room* and *Messaging*.
 
-##Remote Procedure Calls (Services)
+## Remote Procedure Calls (Services)
 Services are provided by the NetsBlox server and allow the client to easily incorporate third party utilities (such as Google Maps, MovieDB, Weather, and Traffic data) as well as simplifies the creation of games which otherwise may be more complex (such as Battleship and ConnectN).
 
 Using services is pretty easy; simply select the "Services" tab from the project menu:
