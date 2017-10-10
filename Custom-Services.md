@@ -65,16 +65,20 @@ Click on the first dropdown menu and you should see `HelloWorld` as one of the o
 
 Congrats, you have made your first custom service in NetsBlox!
 
-## Experimental Features
-One current issue with the NetsBlox server is that it is stateful. Ideally, it would be stateless as this would make it resilient to crashing and allow for easy horizontal scaling. To support this, I have been investigating providing RPC's with a `Storage` which is persisted in the database. A working example of this feature can be found in `key-value-store`.
+## Argument Names
+In both types of services the arguments defined for the function are used as the interface for the rpc (and the argument names are exposed as hint text to the end user). That being said, it is important that the argument names are meaningful for the end user. For example, if your function requires two inputs arguments, latitude and longitude, use `latitude` and `longitude` -> not `lat`, `lng`; it is important that the arguments are obvious to novice users.
+
+## Testing the Service Interfaces
+One important thing in designing NetsBlox services is to ensure that we don't break backwards compatibility with user projects. To prevent breaking backwards compatibility by breaking the method signatures of RPCs, we have tests which verify that the method signature is what is expected. These tests are available [here](https://github.com/NetsBlox/NetsBlox/blob/master/test/server/rpc/procedures/).
+
+## Conditional Loading of Services
+Sometimes services have system dependencies such as environment variables. This can be supported by adding a method called `isSupported` which returns `true` if the service should be loaded and `false` if not.
 
 ## Sending messages to sender
 Sockets can be accessed using `this.socket` in the rpc function. This allows the rpc to trigger messages to be sent to the given user (or the user's room, etc) by invoking the `send` method. Examples of this can be found in the [battleship](https://github.com/NetsBlox/NetsBlox/blob/master/src/server/rpc/procedures/battleship/battleship.js#L37-L63) and [trivia](https://github.com/NetsBlox/NetsBlox/blob/master/src/server/rpc/procedures/trivia/trivia.js#L27-L61) services. 
 
 It is also worth noting that the `this.socket` value corresponds to the last sender. That is, if the function is asynchronous, you will want to assign the `this.socket` value to another variable (conventionally named `socket`) at the beginning of the function then accessing it that way. Accessing `this.socket` in the callback of an async function could otherwise be resolved to another user's socket if the rpc has received another request before the current one resolves. This is done in the above example from the trivia service.
 
-## Argument Names
-In both types of services the arguments defined for the function are used as the interface for the rpc (and the argument names are exposed as hint text to the end user). That being said, it is important that the argument names are meaningful for the end user. For example, if your function requires two inputs arguments, latitude and longitude, use `latitude` and `longitude` -> not `lat`, `lng`; it is important that the arguments are obvious to novice users.
+## Experimental Features
+One current issue with the NetsBlox server is that it is stateful. Ideally, it would be stateless as this would make it resilient to crashing and allow for easy horizontal scaling. To support this, I have been investigating providing RPC's with a `Storage` which is persisted in the database. A working example of this feature can be found in `key-value-store`.
 
-## Testing the Service Interfaces
-One important thing in designing NetsBlox services is to ensure that we don't break backwards compatibility with user projects. To prevent breaking backwards compatibility by breaking the method signatures of RPCs, we have tests which verify that the method signature is what is expected. These tests are available [here](https://github.com/NetsBlox/NetsBlox/blob/master/test/server/rpc/procedures/).
