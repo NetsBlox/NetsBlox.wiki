@@ -1,7 +1,7 @@
 # Overview
-An RPC is a remote procedure call. In NetsBlox, RPC's are essentially REST-ful endpoints that the user can call by sending GET requests to these given endpoints. NetsBlox groups these RPC's into collections of RPC's which may share a purpose or execution context. In this guide, I will use "RPC" to designate the specific RPC or the general RPC collection.
+NetsBlox provides users access to server side functionality (including access to third-party APIs) through enabling users to make synchronous remote procedure calls (RPCs) which are grouped into "services". In NetsBlox, RPC's are essentially REST-ful endpoints that the user can call by sending HTTP requests to these given endpoints.
 
-At the time of this writing, there are a number of existing RPC examples:
+At the time of this writing, there are a number of existing examples of services:
 - Google Maps (`google-maps`)
 - Earthquake data (`earthquakes`)
 - Air Quality data (`air-quality`)
@@ -11,28 +11,28 @@ At the time of this writing, there are a number of existing RPC examples:
 - and more!
 
 # Server RPC Support
-As stated above, RPC's are endpoints on the server which the client can send GET requests to invoke the given function/procedure. These RPCs can be found in `src/server/rpc/procedures/` and follow the structure `<RPC_NAME>/<RPC_NAME>.js` where `<RPC_NAME>` is the name of the given RPC.
+Services can be found in `src/server/rpc/procedures/` and follow the structure `<service-name>/<service-name>.js` where `<service-name>` is the hyphenated, lowercase name of the service.
 
-## Types of RPC's
-In NetsBlox, there are two types of RPC's: `Stateful` and `Stateless`. **Stateful** RPC's are instantiated for each room (virtual network in NetsBlox - equivalent to the project) and can maintain state for the given room. Examples include:
+## Types of Services
+In NetsBlox, there are two types of Services: `Stateful` and `Stateless`. **Stateful** services are instantiated for each room (virtual network in NetsBlox - equivalent to the project) and can maintain state for the given room. Examples include:
 - TicTacToe
 - SimpleHangman
 - GoogleMaps
 
-**Stateful** RPC's follow the [prototype](http://devproconnections.com/javascript/how-work-javascripts-prototyping-patterns) pattern where the main js file for the RPC (`<RPC_NAME>/<RPC_NAME>.js`) returns the constructor for the RPC. This constructor is used to instantiate the RPC contexts for each caller's room.
+**Stateful** Services follow the [prototype](http://devproconnections.com/javascript/how-work-javascripts-prototyping-patterns) pattern where the main js file for the service (`<service-name>/<service-name>.js`) returns the constructor for the service. This constructor is used to instantiate the service context for each caller's room.
 
-**Stateless** RPC's, as the name suggests, do not maintain state for the calling room. Examples are:
-- Earthquake data
+**Stateless** Services, as the name suggests, do not maintain state for the calling room. Examples are:
+- Earthquakes
 - Trivia
 
-However, it is important to recognize that **stateless** is only referring to state maintained *relative to the caller's room*. In other words, "stateless" RPC's can still maintain their own state - it simply will be a globally shared state. Examples include:
+However, it is important to recognize that **stateless** is only referring to state maintained *relative to the caller's room*. In other words, "stateless" services can still maintain their own state - it simply will be a globally shared state. Examples include:
 - Key Value Store
 
-**Stateless** RPC's are simpler than **stateful** RPC's as they simply return an object which provides all the desired functionality (rather than creating a constructor to instantiate an RPC context for each room). However, to designate that they are stateless, they must have the attribute `isStateless` set to `true` in this object.
+**Stateless** Services are simpler than **stateful** services as they simply return an object which provides all the desired functionality (rather than creating a constructor to instantiate a service context for each room). 
 
-# First Steps with an RPC
+# First Steps with a new Service
 ## Server support
-Creating the server support for a simple RPC can be done as follows (assuming \*nix shell starting at the project root):
+Creating the server support for a simple service can be done as follows (assuming \*nix shell starting at the project root):
 ```bash
 cd src/server/rpc/procedures
 mkdir hello-world
@@ -41,19 +41,19 @@ touch hello-world/hello-world.js
 
 Next, open `hello-world/hello-world.js` and add the following code:
 ```javascript
-var HelloRPC = {};
+var HelloService = {};
 
 // Add the 'hello' procedure
-HelloRPC.hello = function() {
+HelloService.hello = function() {
     return 'world';
 };
 
-module.exports = HelloRPC;
+module.exports = HelloService;
 ```
 Next, start your NetsBlox server with `DEBUG=netsblox:* npm start` and you should see
 
 ```
-netsblox:rpc-manager:info Adding route for /hello-rpc
+netsblox:rpc-manager:info Adding route for /hello-world
 ```
 
 in some of the initial logs!
@@ -63,7 +63,7 @@ Open a browser and navigate to your NetsBlox server address (default is `http://
 
 Click on the first dropdown menu and you should see `HelloWorld` as one of the options. Next, select the second menu and you should receive a list of all valid actions for the rpc, in our case just `hello`. After selecting these, click on the block and you should see a dialog responding with "world"!.
 
-Congrats, you have made your first custom RPC in NetsBlox!
+Congrats, you have made your first custom service in NetsBlox!
 
 ## Experimental Features
 One current issue with the NetsBlox server is that it is stateful. Ideally, it would be stateless as this would make it resilient to crashing and allow for easy horizontal scaling. To support this, I have been investigating providing RPC's with a `Storage` which is persisted in the database. A working example of this feature can be found in `key-value-store`.
