@@ -2,10 +2,10 @@
 An RPC is a remote procedure call. In NetsBlox, RPC's are essentially REST-ful endpoints that the user can call by sending GET requests to these given endpoints. NetsBlox groups these RPC's into collections of RPC's which may share a purpose or execution context. In this guide, I will use "RPC" to designate the specific RPC or the general RPC collection.
 
 At the time of this writing, there are a number of existing RPC examples:
-- Google Maps (`static-map`)
+- Google Maps (`google-maps`)
 - Earthquake data (`earthquakes`)
 - Air Quality data (`air-quality`)
-- Key Value Store (`kv-Store`)
+- Key Value Store (`key-value-Store`)
 - Trivia (`trivia`)
 - Connect N (`connect-n`)
 - and more!
@@ -31,35 +31,18 @@ However, it is important to recognize that **stateless** is only referring to st
 
 **Stateless** RPC's are simpler than **stateful** RPC's as they simply return an object which provides all the desired functionality (rather than creating a constructor to instantiate an RPC context for each room). However, to designate that they are stateless, they must have the attribute `isStateless` set to `true` in this object.
 
-## Interface
-The return value of the main js file must have the following interface:
-- `getPath` - Function returning the path of the RPC to be used for the endpoint (mounted on `/rpc`)
-
-# Custom RPC Blocks
-After creating the server support for the given RPC, the RPC can be invoked using the `call` block under the "Services" tab. However, if you want to wrap them in custom block definitions, you can place these blocks in the `src/server/rpc/libs/` directory and add the entry to `src/server/rpc/libs/RPC` file. This entry will look like:
-
-```
-map-helpers.xml    Map utilities    staticmap
-```
-
-where `map-helpers.xml` is the name of the exported block library, `Map utilities` is the display name for the service and `staticmap` is the server side rpc on which the client library depends.
-
-
 # First Steps with an RPC
 ## Server support
 Creating the server support for a simple RPC can be done as follows (assuming \*nix shell starting at the project root):
 ```bash
 cd src/server/rpc/procedures
-mkdir hello-rpc
-touch hello-rpc/hello-rpc.js
+mkdir hello-world
+touch hello-world/hello-world.js
 ```
 
-Next, open `hello-rpc/hello-rpc.js` and add the following code:
+Next, open `hello-world/hello-world.js` and add the following code:
 ```javascript
-var HelloRPC = {
-    isStateless: true,
-    getPath: function() { return '/hello-rpc'; }
-};
+var HelloRPC = {};
 
 // Add the 'hello' procedure
 HelloRPC.hello = function() {
@@ -77,16 +60,14 @@ netsblox:rpc-manager:info Adding route for /hello-rpc
 in some of the initial logs!
 
 ## Client support
-Open a browser and navigate to your NetsBlox server address (default is `http://localhost:8080`). Switch to the `Services` tab and create a `callRPC` block.
+Open a browser and navigate to your NetsBlox server address (default is `http://localhost:8080`). Switch to the `Network` tab and create a `callRPC` block.
 
-Click on the first dropdown menu and you should see `hello-rpc` as one of the options. Next, select the second menu and you should receive a list of all valid actions for the rpc, in our case just `hello`. After selecting these, click on the block and you should see a dialog responding with "world"!.
+Click on the first dropdown menu and you should see `HelloWorld` as one of the options. Next, select the second menu and you should receive a list of all valid actions for the rpc, in our case just `hello`. After selecting these, click on the block and you should see a dialog responding with "world"!.
 
 Congrats, you have made your first custom RPC in NetsBlox!
 
 ## Experimental Features
-One current issue with the NetsBlox server is that it is stateful. Ideally, it would be stateless as this would make it resilient to crashing and allow for easy horizontal scaling. To support this, I have been investigating providing RPC's with a `Storage` which is persisted in the database. A working example of this feature can be found in `kv-store`.
-
-As this feature is experimental, proceed with caution. Ideally, this feature will be transparently provided to stateful RPC's.
+One current issue with the NetsBlox server is that it is stateful. Ideally, it would be stateless as this would make it resilient to crashing and allow for easy horizontal scaling. To support this, I have been investigating providing RPC's with a `Storage` which is persisted in the database. A working example of this feature can be found in `key-value-store`.
 
 ## Sending messages to sender
 Sockets can be accessed using `this.socket` in the rpc function. This allows the rpc to trigger messages to be sent to the given user (or the user's room, etc) by invoking the `send` method. Examples of this can be found in the [battleship](https://github.com/NetsBlox/NetsBlox/blob/master/src/server/rpc/procedures/battleship/battleship.js#L37-L63) and [trivia](https://github.com/NetsBlox/NetsBlox/blob/master/src/server/rpc/procedures/trivia/trivia.js#L27-L61) services. 
