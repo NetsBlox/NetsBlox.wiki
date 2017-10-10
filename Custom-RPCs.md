@@ -27,7 +27,6 @@ In NetsBlox, there are two types of RPC's: `Stateful` and `Stateless`. **Statefu
 
 However, it is important to recognize that **stateless** is only referring to state maintained *relative to the caller's room*. In other words, "stateless" RPC's can still maintain their own state - it simply will be a globally shared state. Examples include:
 - Key Value Store
-- PubSub
 
 **Stateless** RPC's are simpler than **stateful** RPC's as they simply return an object which provides all the desired functionality (rather than creating a constructor to instantiate an RPC context for each room). However, to designate that they are stateless, they must have the attribute `isStateless` set to `true` in this object.
 
