@@ -5,7 +5,7 @@ At the time of this writing, there are a number of existing RPC examples:
 - Google Maps (`google-maps`)
 - Earthquake data (`earthquakes`)
 - Air Quality data (`air-quality`)
-- Key Value Store (`key-value-Store`)
+- Key Value Store (`key-value-store`)
 - Trivia (`trivia`)
 - Connect N (`connect-n`)
 - and more!
