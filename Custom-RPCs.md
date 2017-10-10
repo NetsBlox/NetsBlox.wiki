@@ -17,7 +17,7 @@ As stated above, RPC's are endpoints on the server which the client can send GET
 In NetsBlox, there are two types of RPC's: `Stateful` and `Stateless`. **Stateful** RPC's are instantiated for each room (virtual network in NetsBlox - equivalent to the project) and can maintain state for the given room. Examples include:
 - TicTacToe
 - SimpleHangman
-- StaticMap
+- GoogleMaps
 
 **Stateful** RPC's follow the [prototype](http://devproconnections.com/javascript/how-work-javascripts-prototyping-patterns) pattern where the main js file for the RPC (`<RPC_NAME>/<RPC_NAME>.js`) returns the constructor for the RPC. This constructor is used to instantiate the RPC contexts for each caller's room.
 
