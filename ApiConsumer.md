@@ -36,8 +36,60 @@ _ `_sendMsgs`:  same as `_sendStruct` but sends messages back instead of returni
 
 Some of the underlying methods could also be directly used to further customize the response.
 
-- `_requestData`
-- `_requestImage`
-
+- `_requestData`: fetches text data.
+- `_requestImage`: fetches and image and makes it available as buffer to be sent to user.
 
 ## Examples
+
+```
+// service description
+// api docs = https://jsonplaceholder.typicode.com/
+const ApiConsumer = require('../utils/api-consumer');
+
+// set the api key using the environment variables
+const API_KEY = process.env.SAMPLE_KEY;
+
+// provide the service name and api's base url to the constructor
+SampleConsumer = new ApiConsumer('test', 'https://jsonplaceholder.typicode.com');
+
+/**
+ * returns all available posts up to a limit
+ * @param {Number} limit limit on how many posts to return
+ * @returns {Object} list of posts
+ */
+SampleConsumer.getPosts = function(limit) {
+    const queryOpts = {
+        queryString: '/posts',
+        headers: {
+            'auth-header': API_KEY
+        }
+    };
+
+    const respParser = function(response) {
+        // validate the response from the server
+        if (!Array.isArray(response)) throw new Error('response is not an array');
+        let posts = response
+                // filter some of the results
+                .filter(post => {
+                    if (!post.title.toLowerCase().includes('word')) return true
+                })
+                // limit the response size
+                .slice(0,limit)
+                // mutate the results to keep what you need and also simplify the structure
+                .map(post => {
+                    delete post.id;
+                    delete post.userId;
+                    return post;
+                })
+        return posts;
+    }
+
+    return this._sendStruct(queryOpts, respParser);
+}
+
+// checks if the key is provided if not disables the service and logs a warning
+SampleConsumer.isSupported = () => !!API_KEY;
+
+
+module.exports = SampleConsumer;
+```
