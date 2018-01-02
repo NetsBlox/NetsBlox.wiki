@@ -21,5 +21,8 @@ The user can be added to the group with:
 Finally, we can test that the group has been created (and contains the given user) with:
 ```
 ./bin/netsblox groups list
+
+# This command will print one group per line with the group id and all the members.
+# 
+# <groupId>TAB<Comma separated member list>
 ```
-This command will print one group per line with the group id and all the members.
