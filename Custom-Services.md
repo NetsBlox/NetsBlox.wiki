@@ -68,6 +68,9 @@ Congrats, you have made your first custom service in NetsBlox!
 ## Argument Names
 In both types of services the arguments defined for the function are used as the interface for the rpc (and the argument names are exposed as hint text to the end user). That being said, it is important that the argument names are meaningful for the end user. For example, if your function requires two inputs arguments, latitude and longitude, use `latitude` and `longitude` -> not `lat`, `lng`; it is important that the arguments are obvious to novice users.
 
+## Descriptions and Input Validation
+RPC Annotations can be used to automatically validate user inputs, enforce required arguments and provide help messages to the end user. More information about these can be found [here](https://github.com/NetsBlox/NetsBlox/wiki/RPC-Annotations)
+
 ## Testing the Service Interfaces
 One important thing in designing NetsBlox services is to ensure that we don't break backwards compatibility with user projects. To prevent breaking backwards compatibility by breaking the method signatures of RPCs, we have tests which verify that the method signature is what is expected. These tests are available [here](https://github.com/NetsBlox/NetsBlox/blob/master/test/server/rpc/procedures/).
 
