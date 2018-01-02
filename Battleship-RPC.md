@@ -1,7 +1,7 @@
-###Overview:
+### Overview:
 Like regular Battleship, the Battleship RPC has two states: placing ships and shooting at ships. During placement, it expects each role to place each ship on his/her board and will not allow the game to proceed to the shooting phase until each role has placed all his/her ships. Placement, firing and starting blocks will return true if successful or an error message if it fails.
 
-###Blocks:
+### Blocks:
 `place <ship> at <row> <column> facing <direction>` - Places a ship on your board with the front at the given row and column facing the given direction. Returns true if placed successfully (eg, on the board and not overlapping another ship). Also, placing a ship twice results in a move (not duplicates).
 `start game` - Try to start the game. If both users have all their ships placed, it should return true and send "start" messages to all roles. Otherwise, it will return with a message saying that it is waiting on a specific role.
 
@@ -13,7 +13,7 @@ Like regular Battleship, the Battleship RPC has two states: placing ships and sh
 
 `restart game` - Restarts the given game (all boards, etc)
 
-###Message Types:
+### Message Types:
 `start` - Received when "start game" finishes successfully for any role. After game has officially started, users can no longer move ships.
 `your turn` - Received when the given role's turn starts.
 `hit` - "role" is the owner of the ship that has been hit. "ship" is the name of the ship that has been hit and "row", "column" provides the location on the board where it was hit. "Sunk" provides a true/false value for if the ship was sunk.
