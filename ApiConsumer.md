@@ -31,7 +31,7 @@ Here are a few helpers to get you started with using ApiConsumer
 - `_sendStruct`: queries the provider and sends the response in form of a list of structured data to the caller.
 _ `_sendMsgs`:  same as `_sendStruct` but sends messages back instead of returning a single list.
 - `_sendImage`: used for sending images that can be used as costumes to the caller.
-- `_sendAnser`: allows you to send a query the response for a single answer to return to the user.
+- `_sendAnswer`: use this to send a single answer from a query to the user. For example if there is an endpoint which returns information for a car and you are making a method that only returns the model of the car you can use `MyService._sendAnswer(QueryOpts, '.model')`
 - `_stopMsgs`: stops sending of the queued messages.
 
 Some of the underlying methods could also be directly used to further customize the response.
