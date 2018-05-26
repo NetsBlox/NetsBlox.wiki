@@ -46,11 +46,13 @@ Read more: [Annotations Guide](https://github.com/google/closure-compiler/wiki/A
 - @returns
 
 ### Supported Types
+When both JavaScript and NetsBlox types exist, the types are specified using the JavaScript type. For example, `Array` is used instead of `List`.
 
 - Number
+- BoundedNumber<*min*,*max*>
 - Latitude
 - Longitude
 - String
 - Array
 - Date
-- Object: which is only used for defning structured data (list of key-value pairs)
+- Object: which is only used for defining structured data (list of key-value pairs)
