@@ -1,17 +1,19 @@
-# Api Consumer
+# ApiConsumer
 
-The `ApiConsumer` is a superclass that helps you in creating services that are mainly about consuming data from a third party provider. ApiConsumer provides severals helpers and auto handles processes such as
+The `ApiConsumer` class is a superclass that helps you in creating services that are mainly about consuming data from a third-party provider. ApiConsumer provides several helpers and automatically handles processes such as:
 
-- Caching external calls to third party providers
+- Caching external calls to third-party providers
 - Naming the endpoint
 - Receiving and handling image buffers
 - Artificially slowing down message sending to the user
-- Auto aggergate results from multiple endpoints
+- Automatically aggregating results from multiple endpoints
+
+When exporting an ApiConsumer subclass, any methods added to it that are not prefixed with an underscore (`_`) will be available as calls to the created RPC.
 
 ## Concepts
 There are two important concepts worth explaining.
 
-1. Query Options: is an object or an array of objects (if you want agregated results from multiple endpoints) including istructions about the request to the server. it is then used by `_requestData` or `_requestImage` to query the provider.
+1. Query Options: is an object or an array of objects (if you want aggregated results from multiple endpoints) including instructions about the request to the server. it is then used by `_requestData` or `_requestImage` to query the provider.
 
 ```
 queryOptions = {
