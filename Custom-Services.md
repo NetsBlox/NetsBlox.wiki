@@ -82,6 +82,4 @@ Sockets can be accessed using `this.socket` in the rpc function. This allows the
 
 It is also worth noting that the `this.socket` value corresponds to the last sender. That is, if the function is asynchronous, you will want to assign the `this.socket` value to another variable (conventionally named `socket`) at the beginning of the function then accessing it that way. Accessing `this.socket` in the callback of an async function could otherwise be resolved to another user's socket if the rpc has received another request before the current one resolves. This is done in the above example from the trivia service.
 
-## Experimental Features
-One current issue with the NetsBlox server is that it is stateful. Ideally, it would be stateless as this would make it resilient to crashing and allow for easy horizontal scaling. To support this, I have been investigating providing RPC's with a `Storage` which is persisted in the database. A working example of this feature can be found in `key-value-store`.
 
