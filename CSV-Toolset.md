@@ -1,6 +1,7 @@
 # CSV Toolset
 
 We provide a helper for parsing and loading CSV file into NetsBlox database to help development of new services.
+If your dataset is not in CSV but is easily convertible, you write a script to convert it to CSV to be able to take advantage of this toolset.
 
 
 ## How
