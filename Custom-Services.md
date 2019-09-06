@@ -1,5 +1,5 @@
 # Overview
-NetsBlox provides users access to server side functionality (including access to third-party APIs) through enabling users to make synchronous remote procedure calls (RPCs) which are grouped into "services". In NetsBlox, RPC's are essentially REST-ful endpoints that the user can call by sending HTTP requests to these given endpoints.
+NetsBlox provides users access to server side functionality (including access to third-party APIs) through enabling users to make synchronous remote procedure calls (RPCs) which are grouped into "services". In NetsBlox, RPC's are essentially REST-ful endpoints that the user can call by sending HTTP requests to these given endpoints. It is also recommended to check out the [best practices](https://github.com/NetsBlox/NetsBlox/wiki/Best-Practices-for-NetsBlox-Services) for writing custom services!
 
 At the time of this writing, there are a number of existing examples of services:
 - Google Maps (`google-maps`)
