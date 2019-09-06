@@ -1,15 +1,15 @@
 It is important to provide consistent conventions across all the NetsBlox services to ensure predictability (and quality!). This page explicitly outlines best practices and conventions for NetsBlox services.
 
 ## Naming Conventions
-Service names should be in upper camelcase (eg, "CloudVariables" not "cloudVariables" or "cloud-variables"). RPC names should be in lower camelcase (eg, "getVariable"). Arguments should have meaningful names to be understood by novice users.
+Service names should be in upper camelcase (eg, "CloudVariables" not "cloudVariables" or "cloud-variables"). When the service is exposing a public API, it should be named accordingly to be transparent about the API used. This enables us to post links to the source of the API and make it more relevant and credible to the end users (hopefully improving engagement!). RPC names should be in lower camelcase (eg, "getVariable"). Arguments should have meaningful names to be understood by novice users.
 
 **Good**:
-Service: `CloudVariables`
+Service: `CloudVariables`, `GoogleMaps`
 RPC: `getVariable`
 Arguments: `name`, `value`, `password`
 
 **Bad**:
-Service: `cloudVariables`, `cloudvariables`, or `cloud-variables`
+Service: `cloudVariables`, `cloudvariables`, `cloud-variables`, `StaticMaps` (use the name of the API provider!)
 RPC: `getvariable`
 Arguments: `n`, `val`, `pass`
 
