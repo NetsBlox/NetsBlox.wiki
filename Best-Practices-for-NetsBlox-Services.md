@@ -1,7 +1,7 @@
 It is important to provide consistent conventions across all the NetsBlox services to ensure predictability (and quality!). This page explicitly outlines best practices and conventions for NetsBlox services.
 
 ## Naming Conventions
-Service names should be in upper camelcase (eg, "CloudVariables" not "cloudVariables" or "cloud-variables"). When the service is exposing a public API, it should be named accordingly to be transparent about the API used. This enables us to post links to the source of the API and make it more relevant and credible to the end users (hopefully improving engagement!). RPC names should be in lower camelcase (eg, "getVariable"). Arguments should have meaningful names to be understood by novice users.
+Service names* should be in upper camelcase (eg, "CloudVariables" not "cloudVariables" or "cloud-variables"). When the service is exposing a public API, it should be named accordingly to be transparent about the API used. This enables us to post links to the source of the API and make it more relevant and credible to the end users (hopefully improving engagement!). RPC names should be in lower camelcase (eg, "getVariable"). Arguments should have meaningful names to be understood by novice users.
 
 **Good**:
 Service: `CloudVariables`, `GoogleMaps`
@@ -12,6 +12,8 @@ Arguments: `name`, `value`, `password`
 Service: `cloudVariables`, `cloudvariables`, `cloud-variables`, `StaticMaps` (use the name of the API provider!)
 RPC: `getvariable`
 Arguments: `n`, `val`, `pass`
+
+\* If the service follows the directory naming conventions (eg, `cloud-variables/cloud-variables.js`), the service name will be created automatically from the service directory name and will follow the recommended convention (the directory `cloud-variables` will become `CloudVariables`). For services containing an acronym in the name, a field, `serviceName`, can be set on the service to manually set the service name. This is useful to  have services such as `NASA` without naming the service directory `n-a-s-a`. **This should only be used in these exceptional cases and not to completely rename the service (eg, `static-maps` -> `GoogleMaps`).**
 
 ## Annotations and Argument Types
 Both RPCs and services should have descriptions in the form of [service annotations](https://github.com/NetsBlox/NetsBlox/wiki/Service-Annotations#servicerpc-annotations). These enable the client to populate the `help...` option when right-clicking on blocks. Descriptions should be concise but easy for novices to understand. Links to more details are also good, when appropriate.
