@@ -20,6 +20,9 @@ Both RPCs and services should have descriptions in the form of [service annotati
 
 Argument types in annotations are enforced by the NetsBlox server and will ensure consistent error messages for invalid types. Use the most restrictive types available to get the most appropriate and meaningful error messages. If you have a new type, feel free to open a PR adding the new type - avoid writing input validation for arguments in the method itself!
 
+### Argument Order
+Required arguments should precede optional arguments (like in many other programming languages). It is also a good rule of thumb to have more important arguments precede less important arguments though this can be subjective and dependent upon the capabilities of the given service.
+
 ## Tests
 At the very least, write tests for the interface to ensure that we don't break backwards compatibility with existing projects. If it can be tested more thoroughly, that is even better! Info about writing tests can be found [here](https://github.com/NetsBlox/NetsBlox/wiki/Custom-Services/#testing-the-service-interfaces).
 
