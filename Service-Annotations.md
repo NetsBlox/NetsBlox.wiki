@@ -31,8 +31,7 @@ RPC annotations can be used for RPC input validation and generating help message
  * @param {Longitude} longitude longitude of the target location
  * @returns {String} city name
  */
-
-    GeoLocationRPC.city = function (latitude, longitude) {
+GeoLocationRPC.city = function (latitude, longitude) {
 ```
 Annotation blocks should be close to the RPC/function definition.
 
