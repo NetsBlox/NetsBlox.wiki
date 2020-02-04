@@ -11,13 +11,12 @@ At the time of this writing, there are a number of existing examples of services
 - and more!
 
 # Server RPC Support
-Services can be found in `src/server/rpc/procedures/` and follow the structure `<service-name>/<service-name>.js` where `<service-name>` is the hyphenated, lowercase name of the service.
+Services can be found in `src/server/services/procedures/` and follow the structure `<service-name>/<service-name>.js` where `<service-name>` is the hyphenated, lowercase name of the service.
 
 ## Types of Services
 In NetsBlox, there are two types of Services: `Stateful` and `Stateless`. **Stateful** services are instantiated for each room (virtual network in NetsBlox - equivalent to the project) and can maintain state for the given room. Examples include:
 - TicTacToe
 - SimpleHangman
-- GoogleMaps
 
 **Stateful** Services follow the [prototype](http://devproconnections.com/javascript/how-work-javascripts-prototyping-patterns) pattern where the main js file for the service (`<service-name>/<service-name>.js`) returns the constructor for the service. This constructor is used to instantiate the service context for each caller's room.
 
@@ -41,7 +40,7 @@ touch hello-world/hello-world.js
 
 Next, open `hello-world/hello-world.js` and add the following code:
 ```javascript
-var HelloService = {};
+const HelloService = {};
 
 // Add the 'hello' procedure
 HelloService.hello = function() {
@@ -50,13 +49,7 @@ HelloService.hello = function() {
 
 module.exports = HelloService;
 ```
-Next, start your NetsBlox server with `DEBUG=netsblox:* npm start` and you should see
-
-```
-netsblox:rpc-manager:info Adding route for /hello-world
-```
-
-in some of the initial logs!
+Finally, start your NetsBlox server with `DEBUG=netsblox:* npm start`. Continue to "Client support" to test the RPC in the browser!
 
 ## Client support
 Open a browser and navigate to your NetsBlox server address (default is `http://localhost:8080`). Switch to the `Network` tab and create a `callRPC` block.
@@ -72,14 +65,11 @@ In both types of services the arguments defined for the function are used as the
 RPC Annotations can be used to automatically validate user inputs, enforce required arguments and provide help messages to the end user. More information about these can be found [here](https://github.com/NetsBlox/NetsBlox/wiki/Service-Annotations)
 
 ## Testing the Service Interfaces
-One important thing in designing NetsBlox services is to ensure that we don't break backwards compatibility with user projects. To prevent breaking backwards compatibility by breaking the method signatures of RPCs, we have tests which verify that the method signature is what is expected. These tests are available [here](https://github.com/NetsBlox/NetsBlox/blob/master/test/server/rpc/procedures/).
+One important thing in designing NetsBlox services is to ensure that we don't break backwards compatibility with user projects. To prevent breaking backwards compatibility by breaking the method signatures of RPCs, we have tests which verify that the method signature is what is expected. These tests are available [here](https://github.com/NetsBlox/NetsBlox/blob/master/test/server/services/procedures/).
 
 ## Conditional Loading of Services
 Sometimes services have system dependencies such as environment variables. This can be supported by adding a method called `isSupported` which returns `true` if the service should be loaded and `false` if not.
 
 ## Sending messages to sender
-Sockets can be accessed using `this.socket` in the rpc function. This allows the rpc to trigger messages to be sent to the given user (or the user's room, etc) by invoking the `send` method. Examples of this can be found in the [battleship](https://github.com/NetsBlox/NetsBlox/blob/master/src/server/rpc/procedures/battleship/battleship.js#L37-L63) and [trivia](https://github.com/NetsBlox/NetsBlox/blob/master/src/server/rpc/procedures/trivia/trivia.js#L27-L61) services. 
-
-It is also worth noting that the `this.socket` value corresponds to the last sender. That is, if the function is asynchronous, you will want to assign the `this.socket` value to another variable (conventionally named `socket`) at the beginning of the function then accessing it that way. Accessing `this.socket` in the callback of an async function could otherwise be resolved to another user's socket if the rpc has received another request before the current one resolves. This is done in the above example from the trivia service.
-
+Sockets can be accessed using `this.socket` in the body of the RPC. This allows the RPC to send messages to the given user (or the user's room, etc) by invoking the `sendMessage` or `sendMessageToRoom` method. Examples of this can be found in the [trivia](https://github.com/netsblox/netsblox/blob/master/src/server/services/procedures/trivia/trivia.js#L56) and [battleship](https://github.com/netsblox/netsblox/blob/master/src/server/services/procedures/battleship/battleship.js#L70)  services. 
 
