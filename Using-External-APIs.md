@@ -1,6 +1,4 @@
-# ApiConsumer
-
-The `ApiConsumer` class is a superclass that helps you in creating services that are mainly about consuming data from a third-party provider. ApiConsumer provides several helpers and automatically handles processes such as:
+The recommended method of interacting with external APIs is using the `ApiConsumer` class. The `ApiConsumer` is a superclass that helps you in creating services that are mainly about consuming data from a third-party provider. ApiConsumer provides several helpers and automatically handles processes such as:
 
 - Caching external calls to third-party providers
 - Naming the endpoint
@@ -41,7 +39,22 @@ Some of the underlying methods could also be directly used to further customize 
 - `_requestData`: fetches text data.
 - `_requestImage`: fetches and image and makes it available as buffer to be sent to user.
 
-## Examples
+## API Keys
+### Definition
+If a service requires an API key which isn't already defined, the API key type should be defined [here](https://github.com/NetsBlox/NetsBlox/blob/master/src/server/services/procedures/utils/api-key.js). An API key should provide a human-readable name and help URL. The default value is preferred for the environment variable and can only be overridden for ensuring backwards compatibility.
+
+### Registration
+The service can register API keys as shown below.
+
+```javascript
+ApiConsumer.setRequiredApiKey(GoogleMaps, GoogleMapsKey);
+```
+The API key can then be accessed via `this.apiKey.value` within the individual RPCs. This ensures that a user's custom API key will be used when possible.
+
+### Error Handling
+In the event of an invalid custom API key, the user should be notified in a consistent manner. To this end, it is important to throw an `InvalidKeyError` in the event of an "unauthorized" error by the given service. Although this should be addressed by default using status codes, not all APIs handle these errors in the same way.
+
+## Example
 
 ```
 // service description

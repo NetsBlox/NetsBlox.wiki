@@ -3,7 +3,7 @@ NetsBlox includes a command line tool providing basic management and troubleshoo
 ## User creation and Group Management
 NetsBlox supports the creation of "groups" of users. Users in a group can only collaborate with others in the same group. This allows users to be placed in a "sandbox" in which they cannot collaborate with others from outside the group. In particular, the use of groups can be particularly appropriate when using NetsBlox in a classroom setting with young students.
 
-At the time of this writing (v1.6.11), a public dashboard for creating groups and users is under development but the group functionality is already available using the command line tool. First, create the users with the `add-user` command:
+First, create the users with the `add-user` command:
 
 ```
 ./bin/netsblox add-user <username> <email> <password>
@@ -26,3 +26,5 @@ Finally, we can test that the group has been created (and contains the given use
 # 
 # <groupId>TAB<Comma separated member list>
 ```
+
+Alternatively, the [public dashboard](https://github.com/NetsBlox/teacher-dashboard) can be used to manage groups and users. 
