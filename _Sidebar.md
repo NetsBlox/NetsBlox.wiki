@@ -6,10 +6,10 @@
 * [[Command Line Interface]]
 
 **Custom Services**
-* [[Overview]]
+* [[Services Overview]]
 * [[Hello Custom Services]]
 * [[Service Annotations]]
-* [[Best Practices]]
+* [[Best Practices for NetsBlox Services]]
 * [[Using External APIs]]
 * [[Utilities]]
 
