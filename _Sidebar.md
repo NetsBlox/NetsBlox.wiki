@@ -5,7 +5,7 @@
 **Deployment**
 * [Command Line Interface](./Command-Line-Interface.md)
 
-**Creating Custom Services**
+**Custom Services**
 * [Overview](./Services-Overview.md)
 * [Hello Custom Services](./Hello-Custom-Services.md)
 * [Service Annotations](./Service-Annotations.md)
