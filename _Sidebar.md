@@ -1,18 +1,18 @@
 **Intro**
-* [Home](./Home.md)
-* [Introduction to Distributed Programming in NetsBlox](./Introduction-to-Distributed-Programming-in-NetsBlox.md)
+* [[Home]]
+* [[Introduction to Distributed Programming in NetsBlox]]
 
 **Deployment**
-* [Command Line Interface](./Command-Line-Interface.md)
+* [[Command Line Interface]]
 
 **Custom Services**
-* [Overview](./Services-Overview.md)
-* [Hello Custom Services](./Hello-Custom-Services.md)
-* [Service Annotations](./Service-Annotations.md)
-* [Best Practices](./Best-Practices-for-NetsBlox-Services.md)
-* [Using External APIs](./Using-External-APIs.md)
-* [Utilities](./)
+* [[Overview]]
+* [[Hello Custom Services]]
+* [[Service Annotations]]
+* [[Best Practices]]
+* [[Using External APIs]]
+* [[Utilities]]
 
 **Misc**
-* [Adding Example Projects](./Adding-Example-Projects.md)
-* [Battleship Service](./Battleship-Service.md)
+* [[Adding Example Projects]]
+* [[Battleship Service]]
