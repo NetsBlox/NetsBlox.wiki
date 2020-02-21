@@ -60,12 +60,11 @@ In the event of an invalid custom API key, the user should be notified in a cons
 // service description
 // api docs = https://jsonplaceholder.typicode.com/
 const ApiConsumer = require('../utils/api-consumer');
-
-// set the api key using the environment variables
-const API_KEY = process.env.SAMPLE_KEY;
+const {SomeApiKey} = require('../utils/api-key');
 
 // provide the service name and api's base url to the constructor
 SampleConsumer = new ApiConsumer('test', 'https://jsonplaceholder.typicode.com');
+ApiConsumer.setRequiredApiKey(SampleConsumer, SomeApiKey);
 
 /**
  * returns all available posts up to a limit
@@ -100,11 +99,7 @@ SampleConsumer.getPosts = function(limit) {
     }
 
     return this._sendStruct(queryOpts, respParser);
-}
-
-// checks if the key is provided if not disables the service and logs a warning
-SampleConsumer.isSupported = () => !!API_KEY;
-
+};
 
 module.exports = SampleConsumer;
 ```
