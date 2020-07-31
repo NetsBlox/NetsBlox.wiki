@@ -12,11 +12,11 @@ At the time of this writing, there are three different types of services in Nets
 - Auxiliary (Private) Services. These services are hosted by other servers and enable users or classes to have their own private services. An example can be found [here](https://github.com/NetsBlox/Custom-Python-Services).
 
 A comparison of the different types of services is given below:
-|   Service Type | Language | Public? | Automated Tests |
-|---|---|---|---|
-| Native | JavaScript | :heavy_check_mark: | :heavy_check_mark: |
-| User-Defined Services | NetsBlox | :heavy_check_mark: | Maybe as a custom project? |
-| Auxiliary Services | Any | No. Must be enabled for each user/group. | If supported by the language. |
+|   Service Type | Language | Available to all users? | Automated Tests | Can users use own API key? (if accessing a web API) | Can send messages to users? |
+|---|---|---|---|---|---|
+| Native | JavaScript | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
+| User-Defined Services | NetsBlox | :heavy_check_mark: | Maybe as a custom project? | :x: | :x: |
+| Auxiliary Services | Any | No. Must be enabled for each user/group. | As supported by the language. | :x: | :x: |
 
 ## How can I contribute a native service?
 If you are interested in contributing a (native) custom service back to NetsBlox (or in your own fork), I would recommend starting with the [simple example](./Hello-Custom-Services.md) and then checking out the [best practices](./Best-Practices-for-NetsBlox-Services).
