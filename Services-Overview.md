@@ -10,7 +10,7 @@ For examples of existing services, check out the featured projects on https://ne
 - Google Maps (`google-maps`)
 - Earthquake data (`earthquakes`)
 - Air Quality data (`air-quality`)
-- Key Value Store (`key-value-store`)
+- Cloud Variables (`cloud-variables`)
 - Trivia (`trivia`)
 - Connect N (`connect-n`)
 - and more!
