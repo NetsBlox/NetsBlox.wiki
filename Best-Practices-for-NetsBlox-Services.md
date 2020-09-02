@@ -33,7 +33,7 @@ At the very least, write tests for the interface to ensure that we don't break b
 If there is an error in a method, simply throw an exception. Avoid sending a custom response via `this.response` as it is less legible and can be error prone. Error messages thrown in the method are shown to the end users - make sure they are easy to understand! That said, when using an external API, consider converting the error responses to something easily understood by novices.
 
 ## Handling Complex Data
-Complex data, such as JSON, can be returned from the method directly; NetsBlox will convert it to the appropriate data structure for the NetsBlox client. Avoid sending custom data structures, such as tables of data or CSV/TSV. These types of structures should be returned as a list of JSON objects.
+Complex data, such as JSON, can be returned from the method directly; NetsBlox will convert it to the appropriate data structure for the NetsBlox client. Generally, lists of JSON objects are preferred to tables of data (such as in `Geolocation.nearbySearch`). One exception is services where the results of the RPC correspond to data. In these cases, returning data as a table makes it easier to plot and facilitates use by novices (such as in the [OceanData service](https://github.com/NetsBlox/NetsBlox/blob/master/src/server/services/procedures/ocean-data/ocean-data.js#L21-L24)). 
 
 In cases of large amounts of structured data being returned, it is also acceptable to send the [data as messages](https://github.com/NetsBlox/NetsBlox/wiki/Custom-Services#sending-messages-to-sender).
 
