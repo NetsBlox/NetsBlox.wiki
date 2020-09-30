@@ -3,7 +3,9 @@
 * [[Introduction to Distributed Programming in NetsBlox]]
 
 **Deployment**
+* [[Deploy with Docker Compose]]
 * [[Command Line Interface]]
+* [[Configuring Services]]
 
 **Custom Services**
 * [[Services Overview]]
