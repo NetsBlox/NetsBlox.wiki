@@ -14,5 +14,5 @@ If you don't mind viewing the source code, the keys (and links to set up an API 
 - **Pixabay**
 - **MovieDB** (requires The Movie DB key)
 - **Traffic** (requires BingTraffic API key)
-- **Smithsonian** (alpha)
+- **Smithsonian** (alpha; requires Data.gov key)
 - **NewYorkPublicLibrary** (alpha)
