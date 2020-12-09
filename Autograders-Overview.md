@@ -15,13 +15,13 @@ An example configuration is given below. The configuration is shown in JavaScrip
                 template: 'https://raw.githubusercontent.com/CliffordAnderson/CS1000/master/assignment-two/between.xml',
                 tests: [
                     {
-                        type: 'CustomBlock',
+                        type: 'CustomBlockTest',
                         spec: `is %'number' between %'lower' and %'upper'`,
                         inputs: [2, 1, 3],
                         output: true,
                     },
                     {
-                        type: 'CustomBlock',
+                        type: 'CustomBlockTest',
                         spec: `is %'number' between %'lower' and %'upper'`,
                         inputs: [4, 1, 3],
                         output: false,
