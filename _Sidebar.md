@@ -17,6 +17,7 @@
 
 **Custom Autograders**
 * [[Autograders Overview]]
+* [[Autograders Architecture]]
 
 **Misc**
 * [[Adding Example Projects]]
