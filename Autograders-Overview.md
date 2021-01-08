@@ -4,7 +4,7 @@ The "Autograders" service provides capabilities for creating custom autograders 
 
 The next sections provide example configurations. For a practical guide on autograder creation, check out https://editor.netsblox.org/?action=present&Username=brian&ProjectName=Snap!shot%20Autograder&editMode=true&noRun=true.
 ## Configuration Example (using custom blocks)
-
+![Autograder configuration using blocks](./images/autograderConfig.png)
 
 ## Configuration Example (JSON)
 An example configuration is given below. The configuration is shown in JavaScript. In NetsBlox, the JSON objects should be represented as a list of key, value pairs (eg, `[["name", "Text Analysis"], ["assignments", [...]]]`).
