@@ -2,9 +2,11 @@
 
 The "Autograders" service provides capabilities for creating custom autograders in NetsBlox. Autograders are created similarly to community services. That is, they expect a configuration dictionary (list of lists) that contains information like the course/grader name and assignments. Each assignment is expected to have a name and can optionally specify a "starter template" (URL to the assignment XML) as well as tests. Tests contain the important logic for autograding; the parameters depend upon the type of the test. Currently, only "CustomBlockTest" is supported.
 
-The next section provides an example of the configuration itself. For a practical guide on autograder creation, check out (link TBD!).
+The next sections provide example configurations. For a practical guide on autograder creation, check out https://editor.netsblox.org/?action=present&Username=brian&ProjectName=Snap!shot%20Autograder&editMode=true&noRun=true.
+## Configuration Example (using custom blocks)
 
-## Configuration Example
+
+## Configuration Example (JSON)
 An example configuration is given below. The configuration is shown in JavaScript. In NetsBlox, the JSON objects should be represented as a list of key, value pairs (eg, `[["name", "Text Analysis"], ["assignments", [...]]]`).
 ```javascript
 {
