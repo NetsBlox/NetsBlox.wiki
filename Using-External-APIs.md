@@ -1,3 +1,4 @@
+## **Note: This documentation is now self-hosted! Documentation for the latest release can be found [here](https://editor.netsblox.org/docs/).**
 The recommended method of interacting with external APIs is using the `ApiConsumer` class. The `ApiConsumer` is a superclass that helps you in creating services that are mainly about consuming data from a third-party provider. ApiConsumer provides several helpers and automatically handles processes such as:
 
 - Caching external calls to third-party providers
