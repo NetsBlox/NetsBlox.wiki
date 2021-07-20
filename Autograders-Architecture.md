@@ -1,3 +1,4 @@
+## **Note: This documentation is now self-hosted! Documentation for the latest release can be found [here](https://editor.netsblox.org/docs/).**
 This page provides an overview of the current architecture for NetsBlox autograders. There are two main components in the current support for autograders:
 - The Autograders service
 - Client-side extensions
