@@ -1,3 +1,4 @@
+## **Note: This documentation is now self-hosted! Documentation for the latest release can be found [here](https://editor.netsblox.org/docs/).**
 This file contains utilities for creating custom services. Utilities are available [here](https://github.com/NetsBlox/NetsBlox/tree/master/src/server/services/procedures/utils); some documentation can be found below.
 
 ## CSV Toolset
