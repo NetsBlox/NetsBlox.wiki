@@ -1,3 +1,4 @@
+## **Note: This documentation is now self-hosted! Documentation for the latest release can be found [here](https://editor.netsblox.org/docs/).**
 ## What are services?
 NetsBlox provides users access to server side functionality through enabling users to make synchronous remote procedure calls (RPCs) which are grouped into "services". This enables users to
 - gain access to real-world datasets including climate data from NOAA and weather data from OpenWeatherMap.
