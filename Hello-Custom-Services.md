@@ -1,3 +1,4 @@
+## **Note: This documentation is now self-hosted! Documentation for the latest release can be found [here](https://editor.netsblox.org/docs/).**
 This presents a walkthrough creating a simple service in NetsBlox! This assumes you are using OSX or linux.
 
 ## Create the service
