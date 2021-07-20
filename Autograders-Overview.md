@@ -1,4 +1,4 @@
-*Note*- Autograders are currently experimental! Feel free to use them at your own risk :) As the following depends on unstable features, they are only available on https://dev.netsblox.org for now.
+## **Note: This documentation is now self-hosted! Documentation for the latest release can be found [here](https://editor.netsblox.org/docs/).**
 
 The "Autograders" service provides capabilities for creating custom autograders in NetsBlox. Autograders are created similarly to community services. That is, they expect a configuration dictionary (list of lists) that contains information like the course/grader name and assignments. Each assignment is expected to have a name and can optionally specify a "starter template" (URL to the assignment XML) as well as tests. Tests contain the important logic for autograding; the parameters depend upon the type of the test. Currently, only "CustomBlockTest" is supported.
 
