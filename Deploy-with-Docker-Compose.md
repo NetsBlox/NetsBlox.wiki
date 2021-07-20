@@ -1,3 +1,5 @@
+## **Note: This documentation is now self-hosted! Documentation for the latest release can be found [here](https://editor.netsblox.org/docs/).**
+
 The recommended method of deployment is using [docker-compose](https://docs.docker.com/compose/).
 
 Deployment is as simple as downloading the [docker-compose file](https://raw.githubusercontent.com/NetsBlox/NetsBlox/master/docker-compose.yml) and then running:
