@@ -1,3 +1,4 @@
+## **Note: This documentation is now self-hosted! Documentation for the latest release can be found [here](https://editor.netsblox.org/docs/).**
 # Service/RPC Annotations
 Annotations use the google closure compiler syntax to
 - describe the service
